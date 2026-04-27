@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="No Man's Idle — A World War I idle strategy game. Command the Allied forces from 1914 to the Armistice.">
+<meta name="theme-color" content="#0f0804">
+<title>No Man's Idle — A Great War Idle Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Cormorant+Garamond:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Paper grain overlay -->
+<div class="grain"></div>
+<div class="vignette"></div>
+
+<!-- ═══ LOADING SCREEN ═══ -->
+<div id="loadingScreen">
+  <div class="loading-inner">
+    <div class="loading-emblem">⚔</div>
+    <div class="loading-title">NO MAN'S IDLE</div>
+    <div class="loading-sub">PREPARING THE FRONT LINES</div>
+  </div>
+</div>
+
+<!-- ═══ MAIN APP ═══ -->
+<div id="app" style="display:none;">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="header-title">⚔ NO MAN'S IDLE</div>
+      <div class="header-sub">A GREAT WAR COMMAND SIMULATION · 1914—1918</div>
+    </div>
+    <div class="header-right">
+      <div id="prestigeBadge" class="prestige-badge" style="display:none;"></div>
+      <div id="chapterBadge" class="chapter-badge"></div>
+      <button id="settingsBtn" class="icon-btn" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <!-- RESOURCE BAR -->
+  <div class="resbar" id="resbar"></div>
+
+  <!-- TAB NAV -->
+  <nav class="tabnav" id="tabnav"></nav>
+
+  <!-- MAIN VIEW -->
+  <main class="main" id="mainView"></main>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+</div>
+
+<!-- ═══ MODALS ═══ -->
+<div id="modalBackdrop" class="modal-backdrop"></div>
+
+<!-- Welcome / Offline Modal -->
+<div id="welcomeModal" class="modal">
+  <div class="modal-stamp">FIELD DISPATCH</div>
+  <h2 id="welcomeTitle">A Message from the Front</h2>
+  <div id="welcomeBody"></div>
+  <button class="btn btn-primary" onclick="closeModal('welcomeModal')">ACKNOWLEDGE</button>
+</div>
+
+<!-- Settings Modal -->
+<div id="settingsModal" class="modal">
+  <h2>OPERATIONS LOG</h2>
+  <div class="modal-section">
+    <div class="modal-label">SAVE DATA</div>
+    <button class="btn btn-secondary full" onclick="exportSave()">EXPORT SAVE STRING</button>
+    <button class="btn btn-secondary full" onclick="importSavePrompt()">IMPORT SAVE STRING</button>
+  </div>
+  <div class="modal-section">
+    <div class="modal-label">DANGER ZONE</div>
+    <button class="btn btn-danger full" onclick="confirmReset()">RESET ALL PROGRESS</button>
+  </div>
+  <div class="modal-section">
+    <div class="modal-label">ABOUT</div>
+    <p class="modal-text">A historically-themed idle strategy game about the First World War. Built as a tribute to the millions whose lives were shaped — and ended — by the Great War. <em>Lest we forget.</em></p>
+  </div>
+  <button class="btn btn-primary" onclick="closeModal('settingsModal')">CLOSE</button>
+</div>
+
+<!-- Prestige Modal -->
+<div id="prestigeModal" class="modal modal-large">
+  <div class="modal-stamp prestige-stamp">ARMISTICE</div>
+  <h2>The Guns Fall Silent</h2>
+  <div id="prestigeBody"></div>
+  <div class="modal-buttons">
+    <button class="btn btn-secondary" onclick="closeModal('prestigeModal')">NOT YET</button>
+    <button class="btn btn-primary" onclick="executePrestige()">SIGN THE ARMISTICE</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
